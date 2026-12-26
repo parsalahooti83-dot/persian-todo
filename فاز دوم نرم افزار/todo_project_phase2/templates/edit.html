@@ -1,30 +1,152 @@
+```html
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ویرایش وظیفه</title>
+
     <style>
-        body { font-family: Tahoma, sans-serif; background: #f4f6f9; padding: 30px; }
-        .container { max-width: 500px; margin: auto; background: #fff; padding: 25px; border-radius: 10px; }
-        .alert-error { background: #fdecea; color: #c0392b; padding: 10px; border-radius: 5px; margin-bottom: 15px; }
-        form { display: flex; flex-direction: column; gap: 12px; }
-        input, textarea { padding: 10px; border: 1px solid #ccc; border-radius: 6px; font-family: inherit; }
-        button { padding: 10px; background: #3498db; color: #fff; border: none; border-radius: 6px; cursor: pointer; }
-        a { text-align: center; color: #555; text-decoration: none; margin-top: 10px; }
+        body {
+            font-family: Tahoma, sans-serif;
+            background: #f4f6f9;
+            padding: 30px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: #fff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+        }
+
+        .alert-error {
+            background: #fdecea;
+            color: #c0392b;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        input,
+        textarea,
+        select {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-family: inherit;
+        }
+
+        button {
+            padding: 10px;
+            background: #3498db;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: bold;
+        }
+
+        a {
+            text-align: center;
+            color: #555;
+            text-decoration: none;
+            margin-top: 10px;
+        }
+
+        label {
+            font-size: 14px;
+            color: #444;
+        }
     </style>
 </head>
+
 <body>
 <div class="container">
+
     <h2>ویرایش وظیفه</h2>
+
     {% if error %}
-        <div class="alert-error">{{ error }}</div>
+        <div class="alert-error">
+            {{ error }}
+        </div>
     {% endif %}
+
+    {% set current_priority = task['priority'] or 'Medium' %}
+
     <form action="/edit/{{ task['id'] }}" method="POST">
-        <input type="text" name="title" value="{{ task['title'] }}" required>
-        <textarea name="description" rows="3">{{ task['description'] }}</textarea>
-        <button type="submit">ذخیره تغییرات</button>
-        <a href="/">انصراف و بازگشت</a>
+
+        <label for="title">عنوان وظیفه:</label>
+
+        <input
+            type="text"
+            id="title"
+            name="title"
+            value="{{ task['title'] }}"
+            required
+        >
+
+        <label for="description">توضیحات:</label>
+
+        <textarea
+            id="description"
+            name="description"
+            rows="3"
+        >{{ task['description'] }}</textarea>
+
+        <label for="priority">اولویت وظیفه:</label>
+
+        <select name="priority" id="priority">
+
+            <option
+                value="Low"
+                {% if current_priority == 'Low' %}selected{% endif %}
+            >
+                کم (Low)
+            </option>
+
+            <option
+                value="Medium"
+                {% if current_priority == 'Medium' %}selected{% endif %}
+            >
+                متوسط (Medium)
+            </option>
+
+            <option
+                value="High"
+                {% if current_priority == 'High' %}selected{% endif %}
+            >
+                زیاد (High)
+            </option>
+
+        </select>
+
+        <button type="submit">
+            ذخیره تغییرات
+        </button>
+
+        <a href="/">
+            انصراف و بازگشت
+        </a>
+
     </form>
+
 </div>
 </body>
 </html>
+```
