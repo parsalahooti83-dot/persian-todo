@@ -1,62 +1,271 @@
+```html
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>سامانه ساده مدیریت وظایف</title>
+
     <style>
-        body { font-family: Tahoma, sans-serif; background: #f4f6f9; margin: 0; padding: 30px; color: #333; }
-        .container { max-width: 700px; margin: auto; background: #fff; padding: 25px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
-        h1 { text-align: center; color: #2c3e50; }
-        .alert-error { background: #fdecea; color: #c0392b; border: 1px solid #e74c3c; padding: 10px; border-radius: 6px; margin-bottom: 15px; }
-        form.add-form { display: flex; flex-direction: column; gap: 10px; margin-bottom: 25px; }
-        input[type="text"], textarea { padding: 10px; border: 1px solid #ccc; border-radius: 6px; font-family: inherit; }
-        button { padding: 8px 14px; border: none; border-radius: 6px; cursor: pointer; font-family: inherit; }
-        .btn-primary { background: #3498db; color: #fff; font-weight: bold; }
-        .btn-toggle { background: #2ecc71; color: #fff; }
-        .btn-edit { background: #f39c12; color: #fff; text-decoration: none; padding: 8px 14px; border-radius: 6px; font-size: 13.3px; }
-        .btn-delete { background: #e74c3c; color: #fff; }
-        .task-item { display: flex; justify-content: space-between; align-items: center; padding: 12px; border-bottom: 1px solid #eee; }
-        .task-done .task-title { text-decoration: line-through; color: #888; }
-        .actions { display: flex; gap: 6px; }
+        body {
+            font-family: Tahoma, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 30px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: auto;
+            background: #fff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+        }
+
+        .alert-error {
+            background: #fdecea;
+            color: #c0392b;
+            border: 1px solid #e74c3c;
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+
+        form.add-form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        input[type="text"],
+        textarea,
+        select {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-family: inherit;
+        }
+
+        button {
+            padding: 8px 14px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: #3498db;
+            color: #fff;
+            font-weight: bold;
+        }
+
+        .btn-toggle {
+            background: #2ecc71;
+            color: #fff;
+        }
+
+        .btn-edit {
+            background: #f39c12;
+            color: #fff;
+            text-decoration: none;
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-size: 13.3px;
+        }
+
+        .btn-delete {
+            background: #e74c3c;
+            color: #fff;
+        }
+
+        .task-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+            gap: 12px;
+        }
+
+        .task-done .task-title {
+            text-decoration: line-through;
+            color: #888;
+        }
+
+        .actions {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .priority {
+            display: inline-block;
+            margin-top: 6px;
+            padding: 4px 9px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .priority-low {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .priority-medium {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .priority-high {
+            background: #fdecea;
+            color: #c0392b;
+        }
+
+        @media (max-width: 600px) {
+            .task-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .actions {
+                width: 100%;
+            }
+        }
     </style>
 </head>
+
 <body>
 <div class="container">
+
     <h1>سامانه ساده مدیریت وظایف</h1>
 
     {% if error %}
         <div class="alert-error">{{ error }}</div>
     {% endif %}
 
+    <!-- فرم افزودن وظیفه -->
     <form action="/add" method="POST" class="add-form">
-        <input type="text" name="title" placeholder="عنوان وظیفه (بین ۳ تا ۱۰۰ کاراکتر)" required>
-        <textarea name="description" rows="2" placeholder="توضیحات اختیاری (حداکثر ۲۵۰ کاراکتر)"></textarea>
-        <button type="submit" class="btn-primary">افزودن وظیفه</button>
+
+        <input
+            type="text"
+            name="title"
+            placeholder="عنوان وظیفه (بین ۳ تا ۱۰۰ کاراکتر)"
+            required
+        >
+
+        <textarea
+            name="description"
+            rows="2"
+            placeholder="توضیحات اختیاری (حداکثر ۲۵۰ کاراکتر)"
+        ></textarea>
+
+        <label for="priority">اولویت وظیفه:</label>
+
+        <select name="priority" id="priority">
+            <option value="Low">کم (Low)</option>
+            <option value="Medium" selected>متوسط (Medium)</option>
+            <option value="High">زیاد (High)</option>
+        </select>
+
+        <button type="submit" class="btn-primary">
+            افزودن وظیفه
+        </button>
+
     </form>
 
+    <!-- فهرست وظایف -->
     {% if tasks %}
+
         {% for task in tasks %}
+
             <div class="task-item {% if task['is_done'] == 1 %}task-done{% endif %}">
+
                 <div>
-                    <strong class="task-title">{{ task['title'] }}</strong>
-                    <div style="font-size: 13px; color: #666;">{{ task['description'] }}</div>
+                    <strong class="task-title">
+                        {{ task['title'] }}
+                    </strong>
+
+                    <div style="font-size: 13px; color: #666;">
+                        {{ task['description'] }}
+                    </div>
+
+                    {% set priority = task['priority'] or 'Medium' %}
+
+                    <span class="priority
+                        {% if priority == 'Low' %}priority-low
+                        {% elif priority == 'High' %}priority-high
+                        {% else %}priority-medium
+                        {% endif %}">
+
+                        {% if priority == 'Low' %}
+                            اولویت: کم
+                        {% elif priority == 'High' %}
+                            اولویت: زیاد
+                        {% else %}
+                            اولویت: متوسط
+                        {% endif %}
+
+                    </span>
                 </div>
+
                 <div class="actions">
-                    <form action="/toggle/{{ task['id'] }}" method="POST" style="display:inline;">
+
+                    <form
+                        action="/toggle/{{ task['id'] }}"
+                        method="POST"
+                        style="display:inline;"
+                    >
                         <button type="submit" class="btn-toggle">
-                            {% if task['is_done'] == 1 %}بازگردانی{% else %}انجام شد{% endif %}
+                            {% if task['is_done'] == 1 %}
+                                بازگردانی
+                            {% else %}
+                                انجام شد
+                            {% endif %}
                         </button>
                     </form>
-                    <a href="/edit/{{ task['id'] }}" class="btn-edit">ویرایش</a>
-                    <form action="/delete/{{ task['id'] }}" method="POST" style="display:inline;">
-                        <button type="submit" class="btn-delete">حذف</button>
+
+                    <a
+                        href="/edit/{{ task['id'] }}"
+                        class="btn-edit"
+                    >
+                        ویرایش
+                    </a>
+
+                    <form
+                        action="/delete/{{ task['id'] }}"
+                        method="POST"
+                        style="display:inline;"
+                    >
+                        <button type="submit" class="btn-delete">
+                            حذف
+                        </button>
                     </form>
+
                 </div>
+
             </div>
+
         {% endfor %}
+
     {% else %}
-        <p style="text-align:center; color:#888;">هنوز هیچ وظیفه‌ای ثبت نشده است.</p>
+
+        <p style="text-align:center; color:#888;">
+            هنوز هیچ وظیفه‌ای ثبت نشده است.
+        </p>
+
     {% endif %}
+
 </div>
 </body>
 </html>
+```
